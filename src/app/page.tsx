@@ -138,8 +138,141 @@ export default function Home() {
 
       <main className="flex-1">
         <section className="relative overflow-hidden border-b border-slate-200/70 bg-gradient-to-b from-slate-50 to-white">
-          <div className="mx-auto max-w-6xl px-6 py-24 md:py-32">
-            <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-slate-900/5 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-slate-700">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-0"
+          >
+            <div className="absolute -top-24 -left-32 h-[28rem] w-[28rem] rounded-full bg-sky-400/25 blur-3xl" />
+            <div className="absolute top-10 right-[-6rem] h-[32rem] w-[32rem] rounded-full bg-cyan-300/25 blur-3xl" />
+            <div className="absolute bottom-[-6rem] left-1/3 h-80 w-80 rounded-full bg-indigo-300/20 blur-3xl" />
+            <svg
+              className="absolute inset-0 h-full w-full text-slate-400/40"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <defs>
+                <pattern
+                  id="hero-dots"
+                  x="0"
+                  y="0"
+                  width="28"
+                  height="28"
+                  patternUnits="userSpaceOnUse"
+                >
+                  <circle cx="1.5" cy="1.5" r="1.2" fill="currentColor" />
+                </pattern>
+                <radialGradient id="hero-dots-mask" cx="50%" cy="50%" r="70%">
+                  <stop offset="0%" stopColor="white" stopOpacity="0.9" />
+                  <stop offset="100%" stopColor="white" stopOpacity="0" />
+                </radialGradient>
+                <mask id="hero-dots-fade">
+                  <rect width="100%" height="100%" fill="url(#hero-dots-mask)" />
+                </mask>
+              </defs>
+              <rect
+                width="100%"
+                height="100%"
+                fill="url(#hero-dots)"
+                mask="url(#hero-dots-fade)"
+              />
+            </svg>
+            <svg
+              className="absolute right-0 top-0 hidden h-full w-1/2 max-w-3xl text-sky-500 lg:block"
+              viewBox="0 0 600 600"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <defs>
+                <radialGradient id="platelet-core" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.45" />
+                  <stop offset="60%" stopColor="#38bdf8" stopOpacity="0.12" />
+                  <stop offset="100%" stopColor="#38bdf8" stopOpacity="0" />
+                </radialGradient>
+                <radialGradient id="platelet-core-2" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stopColor="#a78bfa" stopOpacity="0.4" />
+                  <stop offset="60%" stopColor="#a78bfa" stopOpacity="0.1" />
+                  <stop offset="100%" stopColor="#a78bfa" stopOpacity="0" />
+                </radialGradient>
+                <linearGradient id="signal-line" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stopColor="#0ea5e9" stopOpacity="0" />
+                  <stop offset="50%" stopColor="#0ea5e9" stopOpacity="0.5" />
+                  <stop offset="100%" stopColor="#0ea5e9" stopOpacity="0" />
+                </linearGradient>
+              </defs>
+
+              {/* radiating signal rings */}
+              <g
+                stroke="currentColor"
+                strokeOpacity="0.18"
+                strokeWidth="1"
+                fill="none"
+              >
+                <circle cx="380" cy="300" r="80" />
+                <circle cx="380" cy="300" r="130" />
+                <circle cx="380" cy="300" r="190" />
+                <circle cx="380" cy="300" r="260" />
+              </g>
+
+              {/* central platelet glow */}
+              <circle cx="380" cy="300" r="220" fill="url(#platelet-core)" />
+              <circle cx="380" cy="300" r="48" fill="#0ea5e9" fillOpacity="0.25" />
+              <circle
+                cx="380"
+                cy="300"
+                r="48"
+                fill="none"
+                stroke="#0284c7"
+                strokeOpacity="0.55"
+                strokeWidth="1.5"
+              />
+
+              {/* satellite platelets */}
+              <g>
+                <circle cx="180" cy="200" r="80" fill="url(#platelet-core-2)" />
+                <circle cx="180" cy="200" r="22" fill="#a78bfa" fillOpacity="0.35" />
+                <circle
+                  cx="180"
+                  cy="200"
+                  r="22"
+                  fill="none"
+                  stroke="#7c3aed"
+                  strokeOpacity="0.5"
+                  strokeWidth="1.2"
+                />
+              </g>
+              <g>
+                <circle cx="500" cy="470" r="70" fill="url(#platelet-core)" />
+                <circle cx="500" cy="470" r="18" fill="#0ea5e9" fillOpacity="0.3" />
+                <circle
+                  cx="500"
+                  cy="470"
+                  r="18"
+                  fill="none"
+                  stroke="#0284c7"
+                  strokeOpacity="0.5"
+                  strokeWidth="1.2"
+                />
+              </g>
+
+              {/* connecting signal lines */}
+              <g stroke="url(#signal-line)" strokeWidth="1.5" fill="none">
+                <line x1="200" y1="220" x2="360" y2="290" />
+                <line x1="490" y1="450" x2="400" y2="320" />
+              </g>
+
+              {/* tiny molecules / dots */}
+              <g fill="#0ea5e9" fillOpacity="0.4">
+                <circle cx="120" cy="380" r="3" />
+                <circle cx="260" cy="450" r="2.5" />
+                <circle cx="540" cy="180" r="3" />
+                <circle cx="440" cy="150" r="2" />
+                <circle cx="320" cy="500" r="2.5" />
+                <circle cx="80" cy="280" r="2" />
+              </g>
+            </svg>
+          </div>
+
+          <div className="relative z-10 mx-auto max-w-6xl px-6 py-24 md:py-32">
+            <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-white/70 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-slate-700 ring-1 ring-slate-900/5 backdrop-blur">
               Platelet-derived Regenerative Signals · Standardized
             </p>
             <h1 className="max-w-3xl text-4xl font-semibold leading-tight tracking-tight md:text-6xl">
@@ -160,7 +293,7 @@ export default function Home() {
               </a>
               <a
                 href="#about"
-                className="inline-flex items-center justify-center rounded-full border border-slate-300 px-6 py-3 text-sm font-semibold text-slate-900 transition hover:border-slate-900"
+                className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white/60 px-6 py-3 text-sm font-semibold text-slate-900 backdrop-blur transition hover:border-slate-900"
               >
                 회사 소개
               </a>
