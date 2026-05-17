@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "PL Therapeutics",
+  title: "피엘 테라퓨틱스 | PL Therapeutics",
   description:
-    "PL Therapeutics — advancing next-generation therapeutics through innovative biotechnology research.",
+    "피엘 테라퓨틱스는 혈소판을 대량의 표준화된 조직재생 신호로 전환하는 플랫폼을 기반으로, 임상·연구용 재생 소재와 창상치료 의약품·의료기기를 개발하는 바이오 기업입니다.",
 };
 
 export default function RootLayout({

@@ -1,23 +1,109 @@
 import Link from "next/link";
 
-const pipeline = [
+const businessAreas = [
   {
-    code: "PLT-001",
-    indication: "Oncology",
-    stage: "Preclinical",
-    description: "First-in-class small molecule targeting tumor microenvironment.",
+    no: "01",
+    title: "혈소판 유래 조직재생 소재",
+    subtitle: "표준화",
+    description:
+      "임상용 조직재생 소재와 연구용 재생 소재를 표준화된 품질로 공급합니다.",
   },
   {
-    code: "PLT-014",
-    indication: "Autoimmune",
-    stage: "Discovery",
-    description: "Selective immunomodulator for chronic inflammatory disease.",
+    no: "02",
+    title: "창상 치료 의약품",
+    subtitle: "혈소판 유래 의약품 개발",
+    description:
+      "축적된 의료 데이터를 기반으로 창상치료 영역의 의약품 파이프라인을 개발합니다.",
   },
   {
-    code: "PLT-027",
-    indication: "Rare disease",
-    stage: "Lead optimization",
-    description: "Gene-targeted therapeutic for unmet pediatric indications.",
+    no: "03",
+    title: "의료기기 개발",
+    subtitle: "Device / Kit",
+    description:
+      "표준화된 혈소판 파쇄·분주 시스템과 임상 현장에서 활용 가능한 의료기기를 설계합니다.",
+  },
+];
+
+const comparison = [
+  {
+    name: "줄기세포 치료제",
+    tech: "높음",
+    evidence: "매우 복잡",
+    manufacturing: "매우 높음",
+    scalability: "낮음",
+  },
+  {
+    name: "엑소좀 치료제",
+    tech: "초기 단계",
+    evidence: "매우 어려움",
+    manufacturing: "매우 높음",
+    scalability: "낮음",
+  },
+  {
+    name: "PRP (혈소판 풍부 혈장)",
+    tech: "널리 사용",
+    evidence: "병원별 제조",
+    manufacturing: "낮음",
+    scalability: "없음",
+  },
+  {
+    name: "PL (혈소판 유래 재생신호)",
+    tech: "이미 임상 사용",
+    evidence: "표준화 가능",
+    manufacturing: "합리적",
+    scalability: "매우 높음",
+    highlight: true,
+  },
+];
+
+const platformAdvantages = [
+  {
+    title: "한 번의 채혈, 대량의 재생 소재",
+    body: "1회 채혈로 약 3천억 개의 혈소판을 채집하여, PRP 약 60회 분량에 해당하는 대량의 표준화된 재생치료제를 확보합니다.",
+  },
+  {
+    title: "초저온 장기 보관, 즉시 사용",
+    body: "초저온 냉동고에 장기 보관 가능하며, 임상 현장에서 필요할 때마다 해동 후 즉시 사용할 수 있습니다.",
+  },
+  {
+    title: "국내 최초 · 유일",
+    body: "혈소판 유래 재생치료제를 국내 최초·유일하게 개발하고 있으며, 울산대학교병원에서 임상 적용을 진행 중입니다.",
+  },
+];
+
+const platformModules = [
+  {
+    title: "Freeze-thawing 파쇄 시스템",
+    body: "한 번의 터치로 복잡한 혈소판 파쇄 절차를 자동화하고, 표준화된 Lysis protocol을 구현합니다.",
+  },
+  {
+    title: "Mini-clean bench 통합",
+    body: "공기 중 입자 오염을 차단하는 워크스테이션 설계로, 작업자 편의와 멸균 안정성을 동시에 확보합니다.",
+  },
+  {
+    title: "필터링 · 자동 분주 시스템",
+    body: "2단 필터링 구조로 입자·멸균을 동시에 처리하고, 멀티웰 플레이트 기반 정밀 분주를 터치형 UI로 제공합니다.",
+  },
+];
+
+const strategy = [
+  {
+    term: "단기 전략",
+    label: "의료행위 기반",
+    title: "미용·성형 비급여 시장",
+    body: "규제 장벽이 낮은 미용·성형 시장에서 기존 PRP 시장을 포함해 PL 기반 의료행위를 빠르게 확산시킵니다.",
+  },
+  {
+    term: "중기 전략",
+    label: "신의료기술 등재",
+    title: "Device / Kit 시장 팽창",
+    body: "의료 행위 확산에 따라 Device·Kit 등 의료기기 시장이 형성되며, 신의료기술 등재 시 매출 성장을 가속화합니다.",
+  },
+  {
+    term: "장기 전략",
+    label: "의약품 개발",
+    title: "창상치료 영역 PL Drug",
+    body: "축적된 임상 데이터를 기반으로 창상치료 영역의 의약품 파이프라인을 개발합니다. 현재 IRB 하 임상 연구 중입니다.",
   },
 ];
 
@@ -31,20 +117,21 @@ export default function Home() {
               PL
             </span>
             <span className="text-lg font-semibold tracking-tight">
-              PL Therapeutics
+              피엘 테라퓨틱스
             </span>
           </Link>
           <ul className="hidden gap-8 text-sm font-medium text-slate-600 md:flex">
-            <li><a href="#about" className="hover:text-slate-900">About</a></li>
-            <li><a href="#pipeline" className="hover:text-slate-900">Pipeline</a></li>
-            <li><a href="#science" className="hover:text-slate-900">Science</a></li>
-            <li><a href="#contact" className="hover:text-slate-900">Contact</a></li>
+            <li><a href="#about" className="hover:text-slate-900">회사 개요</a></li>
+            <li><a href="#why-pl" className="hover:text-slate-900">왜 PL인가</a></li>
+            <li><a href="#platform" className="hover:text-slate-900">플랫폼 기술</a></li>
+            <li><a href="#strategy" className="hover:text-slate-900">사업화 전략</a></li>
+            <li><a href="#contact" className="hover:text-slate-900">문의</a></li>
           </ul>
           <a
             href="#contact"
             className="hidden rounded-full bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-700 md:inline-flex"
           >
-            Get in touch
+            문의하기
           </a>
         </nav>
       </header>
@@ -53,122 +140,221 @@ export default function Home() {
         <section className="relative overflow-hidden border-b border-slate-200/70 bg-gradient-to-b from-slate-50 to-white">
           <div className="mx-auto max-w-6xl px-6 py-24 md:py-32">
             <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-slate-900/5 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-slate-700">
-              Next-generation biotech
+              Platelet-derived Regenerative Signals · Standardized
             </p>
             <h1 className="max-w-3xl text-4xl font-semibold leading-tight tracking-tight md:text-6xl">
-              Advancing therapeutics that change what medicine can do.
+              혈소판을 <span className="text-slate-500">대량의 표준화된</span><br />
+              조직재생 신호로.
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-600">
-              PL Therapeutics는 정밀 의학과 차세대 바이오 기술을 결합하여,
-              아직 치료법이 없는 질환에 새로운 가능성을 제시합니다.
+              피엘 테라퓨틱스는 혈소판을 표준화된 조직재생 신호로 전환하는 플랫폼을
+              기반으로, 임상·연구용 재생 소재와 창상치료 의약품·의료기기를 개발하는
+              바이오 기업입니다.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a
-                href="#pipeline"
+                href="#platform"
                 className="inline-flex items-center justify-center rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white transition hover:bg-slate-700"
               >
-                Explore our pipeline
+                플랫폼 기술 보기
               </a>
               <a
                 href="#about"
                 className="inline-flex items-center justify-center rounded-full border border-slate-300 px-6 py-3 text-sm font-semibold text-slate-900 transition hover:border-slate-900"
               >
-                About PL Therapeutics
+                회사 소개
               </a>
             </div>
           </div>
         </section>
 
         <section id="about" className="border-b border-slate-200/70">
-          <div className="mx-auto grid max-w-6xl gap-12 px-6 py-24 md:grid-cols-2">
-            <div>
-              <p className="text-sm font-semibold uppercase tracking-wide text-slate-500">
-                About
-              </p>
-              <h2 className="mt-2 text-3xl font-semibold tracking-tight md:text-4xl">
-                Science with purpose.
-              </h2>
-            </div>
-            <div className="space-y-4 text-base leading-7 text-slate-600">
-              <p>
-                우리는 분자생물학, 의약화학, 그리고 데이터 기반 신약 개발의
-                전문성을 한 자리에 모았습니다. 환자의 미충족 의학적 필요에
-                답하기 위한 후보 물질 발굴부터 임상 진입까지, 빠르고 정확한
-                의사결정을 통해 가치를 만들어 갑니다.
-              </p>
-              <p>
-                Our team blends molecular biology, medicinal chemistry, and
-                data-driven drug discovery to take novel candidates from bench
-                to clinic with rigor and speed.
-              </p>
+          <div className="mx-auto max-w-6xl px-6 py-24">
+            <div className="grid gap-12 md:grid-cols-[1fr_2fr]">
+              <div>
+                <p className="text-sm font-semibold uppercase tracking-wide text-slate-500">
+                  Chapter 01 · 회사 개요
+                </p>
+                <h2 className="mt-2 text-3xl font-semibold tracking-tight md:text-4xl">
+                  세 가지 사업 영역
+                </h2>
+                <p className="mt-4 text-base leading-7 text-slate-600">
+                  표준화된 혈소판 유래 조직재생 신호를 중심으로, 소재·의약품·의료기기의
+                  세 축으로 사업을 전개합니다.
+                </p>
+              </div>
+              <div className="grid gap-4 sm:grid-cols-3">
+                {businessAreas.map((b) => (
+                  <article
+                    key={b.no}
+                    className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+                  >
+                    <span className="text-xs font-semibold text-slate-400">{b.no}</span>
+                    <h3 className="mt-2 text-lg font-semibold tracking-tight">
+                      {b.title}
+                    </h3>
+                    <p className="mt-1 text-xs font-medium text-slate-500">
+                      {b.subtitle}
+                    </p>
+                    <p className="mt-3 text-sm leading-6 text-slate-600">
+                      {b.description}
+                    </p>
+                  </article>
+                ))}
+              </div>
             </div>
           </div>
         </section>
 
-        <section id="pipeline" className="border-b border-slate-200/70 bg-slate-50">
+        <section id="why-pl" className="border-b border-slate-200/70 bg-slate-50">
           <div className="mx-auto max-w-6xl px-6 py-24">
-            <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
-              <div>
-                <p className="text-sm font-semibold uppercase tracking-wide text-slate-500">
-                  Pipeline
-                </p>
-                <h2 className="mt-2 text-3xl font-semibold tracking-tight md:text-4xl">
-                  Programs in development
-                </h2>
-              </div>
-              <p className="max-w-md text-sm text-slate-600">
-                각 프로그램은 명확한 작용기전과 환자 중심의 적응증을 기반으로
-                설계되었습니다.
+            <div className="max-w-3xl">
+              <p className="text-sm font-semibold uppercase tracking-wide text-slate-500">
+                왜 PL인가
+              </p>
+              <h2 className="mt-2 text-3xl font-semibold tracking-tight md:text-4xl">
+                재생의학의 병목은 <span className="text-slate-500">&ldquo;효능&rdquo;</span>이 아니라
+                <br />
+                <span className="text-slate-900">&ldquo;표준화&rdquo;</span>입니다.
+              </h2>
+              <p className="mt-4 text-base leading-7 text-slate-600">
+                많은 재생의학 소재가 산업화에 어려움을 겪는 가운데, 혈소판 유래
+                재생신호(Platelet Lysate)는 이미 임상에서 활용 중인 biologic source이며,
+                비세포라 규제에서 자유롭고 제조 표준화·확장성에서 가장 현실적인
+                선택지입니다.
+              </p>
+            </div>
+
+            <div className="mt-12 overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+              <table className="w-full min-w-[640px] text-left text-sm">
+                <thead className="border-b border-slate-200 bg-slate-50/60 text-xs uppercase tracking-wide text-slate-500">
+                  <tr>
+                    <th className="px-5 py-4 font-medium">구분</th>
+                    <th className="px-5 py-4 font-medium">Technology</th>
+                    <th className="px-5 py-4 font-medium">Clinical Evidence</th>
+                    <th className="px-5 py-4 font-medium">Manufacturing</th>
+                    <th className="px-5 py-4 font-medium">Scalability</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {comparison.map((row) => (
+                    <tr
+                      key={row.name}
+                      className={
+                        "border-b border-slate-100 last:border-b-0 " +
+                        (row.highlight ? "bg-slate-900 text-white" : "text-slate-700")
+                      }
+                    >
+                      <td className="px-5 py-4 font-semibold">{row.name}</td>
+                      <td className="px-5 py-4">{row.tech}</td>
+                      <td className="px-5 py-4">{row.evidence}</td>
+                      <td className="px-5 py-4">{row.manufacturing}</td>
+                      <td className="px-5 py-4">{row.scalability}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <p className="mt-6 text-sm text-slate-500">
+              현실적으로 산업화 가능한 유일한 재생 소재 — Platelet Lysate.
+            </p>
+          </div>
+        </section>
+
+        <section id="platform" className="border-b border-slate-200/70">
+          <div className="mx-auto max-w-6xl px-6 py-24">
+            <div className="max-w-3xl">
+              <p className="text-sm font-semibold uppercase tracking-wide text-slate-500">
+                Chapter 02 · 플랫폼 기술
+              </p>
+              <h2 className="mt-2 text-3xl font-semibold tracking-tight md:text-4xl">
+                재현 가능한 재생의료 솔루션
+              </h2>
+              <p className="mt-4 text-base leading-7 text-slate-600">
+                혈소판 파쇄부터 필터링, 정량 분주까지 전 과정을 자동화·표준화한
+                통합 워크스테이션을 개발하여, 임상 현장에서 안정적이고 재현 가능한
+                재생치료 소재를 공급합니다.
               </p>
             </div>
 
             <div className="mt-12 grid gap-6 md:grid-cols-3">
-              {pipeline.map((p) => (
-                <article
-                  key={p.code}
-                  className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+              {platformAdvantages.map((a) => (
+                <div
+                  key={a.title}
+                  className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
                 >
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-                      {p.indication}
-                    </span>
-                    <span className="rounded-full bg-slate-900/5 px-2 py-1 text-xs font-medium text-slate-700">
-                      {p.stage}
-                    </span>
-                  </div>
-                  <h3 className="mt-4 text-xl font-semibold tracking-tight">
-                    {p.code}
-                  </h3>
-                  <p className="mt-2 text-sm leading-6 text-slate-600">
-                    {p.description}
-                  </p>
-                </article>
+                  <h3 className="text-lg font-semibold tracking-tight">{a.title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-slate-600">{a.body}</p>
+                </div>
               ))}
+            </div>
+
+            <div className="mt-12 grid gap-6 md:grid-cols-3">
+              {platformModules.map((m, idx) => (
+                <div
+                  key={m.title}
+                  className="rounded-2xl bg-slate-900 p-6 text-white"
+                >
+                  <span className="text-xs font-semibold text-slate-400">
+                    Module {String(idx + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="mt-2 text-lg font-semibold tracking-tight">
+                    {m.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-6 text-slate-300">{m.body}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-10 rounded-2xl border border-slate-200 bg-slate-50 p-6 text-sm text-slate-600">
+              <p>
+                <span className="font-semibold text-slate-900">IP · 지적 재산권</span>
+                <span className="ml-3">특허출원번호 10-2026-0005233 — &ldquo;하이드로겔 조성물, 이를 포함하는 하이드로겔의 용도 및 이를 포함하는 하이드로겔 제조용 또는 체내 세포 전달용 키트&rdquo;</span>
+              </p>
             </div>
           </div>
         </section>
 
-        <section id="science" className="border-b border-slate-200/70">
-          <div className="mx-auto grid max-w-6xl gap-12 px-6 py-24 md:grid-cols-3">
-            {[
-              {
-                title: "Target discovery",
-                body: "유전체·단백질체 데이터와 in-house 스크리닝을 통해 새로운 표적을 검증합니다.",
-              },
-              {
-                title: "Translational science",
-                body: "전임상 모델에서 임상 시그널을 연결하는 변환 연구로 개발 리스크를 줄입니다.",
-              },
-              {
-                title: "Patient-centric design",
-                body: "환자의 삶에서 의미 있는 변화를 가져올 endpoint를 우선합니다.",
-              },
-            ].map((c) => (
-              <div key={c.title}>
-                <h3 className="text-lg font-semibold tracking-tight">{c.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-slate-600">{c.body}</p>
-              </div>
-            ))}
+        <section id="strategy" className="border-b border-slate-200/70 bg-slate-50">
+          <div className="mx-auto max-w-6xl px-6 py-24">
+            <div className="max-w-3xl">
+              <p className="text-sm font-semibold uppercase tracking-wide text-slate-500">
+                Chapter 03 · 사업화 전략
+              </p>
+              <h2 className="mt-2 text-3xl font-semibold tracking-tight md:text-4xl">
+                의약품과 의료행위, 두 경로의 동시 개발
+              </h2>
+              <p className="mt-4 text-base leading-7 text-slate-600">
+                PL은 의약품과 의료행위 양쪽으로 개발 가능한 드문 재생 소재입니다.
+                규제 장벽이 낮은 시장에서 빠르게 진입하고, 축적된 데이터를 기반으로
+                중·장기 의료기기·의약품 시장을 확장합니다.
+              </p>
+            </div>
+
+            <ol className="mt-12 grid gap-6 md:grid-cols-3">
+              {strategy.map((s, idx) => (
+                <li
+                  key={s.term}
+                  className="relative flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+                >
+                  <span className="text-xs font-semibold uppercase tracking-wide text-slate-400">
+                    Step {idx + 1} · {s.term}
+                  </span>
+                  <span className="mt-2 inline-flex w-fit rounded-full bg-slate-900/5 px-2 py-1 text-xs font-medium text-slate-700">
+                    {s.label}
+                  </span>
+                  <h3 className="mt-3 text-lg font-semibold tracking-tight">
+                    {s.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-6 text-slate-600">{s.body}</p>
+                </li>
+              ))}
+            </ol>
+
+            <p className="mt-6 text-sm text-slate-500">
+              현재 모든 단계에서 IRB 하 임상 연구가 진행 중입니다.
+            </p>
           </div>
         </section>
 
@@ -176,10 +362,10 @@ export default function Home() {
           <div className="mx-auto flex max-w-6xl flex-col gap-6 px-6 py-20 md:flex-row md:items-center md:justify-between">
             <div>
               <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">
-                Let's build the future of medicine together.
+                재생의학의 새로운 표준을 함께 만들어가실 파트너를 찾습니다.
               </h2>
               <p className="mt-3 max-w-xl text-slate-300">
-                파트너십, 채용, 미디어 문의는 아래 연락처로 보내주세요.
+                파트너십, 투자, 채용, 임상·연구 협력 문의는 아래 연락처로 보내주세요.
               </p>
             </div>
             <a
@@ -194,7 +380,7 @@ export default function Home() {
 
       <footer className="border-t border-slate-200/70 bg-white">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-6 py-8 text-sm text-slate-500 md:flex-row md:items-center md:justify-between">
-          <p>© {new Date().getFullYear()} PL Therapeutics. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} 피엘 테라퓨틱스 (PL Therapeutics). All rights reserved.</p>
           <p>pltherapeutics.com</p>
         </div>
       </footer>
